@@ -19,15 +19,13 @@ const Hero = () => {
             clean architecture and innovative problem-solving.
           </p>
           <div className="flex gap-x-4 mt-4">
-            <a href="#">
+            <a href="https://github.com/leeroy-chakanyuka">
               <FaGithubSquare className="h-8 w-8 text-slate-500 hover:text-black duration-300" />
             </a>
-            <a href="#">
+            <a href="https://www.linkedin.com/in/leeroych/">
               <FaLinkedin className="h-8 w-8 text-slate-500 hover:text-black duration-300" />
             </a>
-            <a href="#">
-              <FaTwitterSquare className="h-8 w-8 text-slate-500 hover:text-black duration-300" />
-            </a>
+
           </div>
         </article>
         {/* Hero image: hidden on small screens, shown from md breakpoint up */}
