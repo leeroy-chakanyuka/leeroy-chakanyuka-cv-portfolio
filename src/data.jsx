@@ -19,6 +19,8 @@ export const links = [
   { id: nanoid(), href: "#projects", text: "projects" },
 ];
 
+
+
 // Skills: strictly matching requested tech stack
 export const skills = [
   {
@@ -61,6 +63,39 @@ export const skills = [
 
 // Projects: img/url/github are strings; consumed by ProjectsCard
 export const projects = [
+  {
+    id: nanoid(),
+    emoji: '⭐',
+    bgColor: 'bg-emerald-50',
+    url: 'https://starpath.co.za',
+    github: 'https://github.com/leeroy-chakanyuka/starpath',
+    title: 'StarPath',
+    text: 'AI-powered adaptive study platform that traces learning gaps upstream',
+    featured: true,
+    details: {
+      description: `A good tutor doesn't just know the subject. They hold two things in their head at once: the material, and how this specific person understands it. Most study tools only do one of those. StarPath is my attempt to build the other half.
+
+StarPath runs on a loop: embeddings map what a student has studied and how concepts connect; ML models track where reasoning starts to slip; GenAI adapts what gets taught next in real time. The core bet: when someone misses a question, the actual problem is usually a step or two upstream. Instead of repeating the same question, StarPath traces the chain back to where it actually broke and rebuilds from there.
+
+Ran closed beta with ~200 students at CPUT: 28 signups, 252 decks, and 10,375 questions generated. Took that feedback and rebuilt the experience around it for v1, launching publicly in August 2026.`,
+      features: [
+        'RAG pipeline (PostgreSQL + pgvector on GCP) that ingests and chunks source documents, embeds them in parallel, and grounds generation in a student\'s own material',
+        'Custom adaptive review engine built on FSRS, extended to handle five card types (MCQ, true/false, fill-in-the-blank, explain-it-back, case study), each with its own scoring logic',
+        'Four distinct study modes: MXQ (explained multiple-choice), Classic (tuned flashcards), Learn (teaches from source material), and Apply (explain it back, self-score against a rubric)',
+        'Two-pass exam-generation pipeline that assembles full practice exams from a weighted question pool',
+        'Summarizer that picks its own structure per source instead of filling a fixed template',
+        'Social/habit layer: streaks, friend leaderboards, and a community library alongside each student\'s private one',
+      ],
+      techStack: [
+        'Spring Boot',
+        'React / TypeScript',
+        'PostgreSQL (pgvector)',
+        'Google Cloud (Cloud Run, Cloud SQL)',
+        'Gemini 2.5 Flash-Lite'
+      ],
+      traction: '28 signups · 252 decks · 10,375 questions generated · launching Aug 2026',
+    },
+  },
   {
     id: nanoid(),
     emoji: "💻",
@@ -185,3 +220,6 @@ export const projects = [
     },
   },
 ];
+
+export const featuredProject = projects.find(p => p.featured === true);
+export const otherProjects = projects.filter(p => p.featured !== true);

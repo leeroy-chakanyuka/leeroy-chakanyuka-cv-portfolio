@@ -8,3 +8,12 @@
     @apply mx-auto max-w-7xl px-8;
   }
 }
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.badge-shimmer {
+  background: linear-gradient(90deg, #059669, #14b8a6, #059669);
+  background-size: 200% auto;
+  animation: shimmer 3s ease-in-out infinite;
+}
